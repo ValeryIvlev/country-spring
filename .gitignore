@@ -1,0 +1,42 @@
+# === Gradle ===
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# === IntelliJ IDEA ===
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# === Logs ===
+*.log
+
+# === OS ===
+.DS_Store
+Thumbs.db
+
+# === Spring Boot ===
+/target/
+*.jar
+*.war
+*.ear
+
+# === Test reports ===
+/test-results/
+allure-results/
+allure-report/
+
+# === Environment / secrets ===
+.env
+*.env
+application-local.yml
+application-local.properties
+application-dev.yml
+application-dev.properties
+
+# === Temporary ===
+tmp/
+*.tmp
+*.swp
