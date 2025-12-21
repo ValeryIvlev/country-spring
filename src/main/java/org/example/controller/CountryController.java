@@ -10,6 +10,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/country")
 public class CountryController {
@@ -20,6 +22,12 @@ public class CountryController {
 
     public CountryController(CountryService countryService) {
         this.countryService = countryService;
+    }
+
+    @GetMapping
+    public ResponseEntity<List<Country>> getCountries(){
+        log.info("Called getCountries");
+        return ResponseEntity.ok(countryService.getAllCountries());
     }
 
     @PostMapping

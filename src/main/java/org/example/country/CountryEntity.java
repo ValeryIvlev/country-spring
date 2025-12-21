@@ -27,10 +27,10 @@ public class CountryEntity {
     @Column(nullable = false)
     private String name;
 
-    @Column(nullable = false, length = 2, unique = true)
+    @Column(nullable = false, length = 3, unique = true)
     private String code;
 
     @JdbcTypeCode(SqlTypes.JSON)
-    @Column(columnDefinition = "jsonb", nullable = false)
-    private List<List<List<Country.Point>>> coordinates;
+    @Column(nullable = false, columnDefinition = "jsonb")
+    private JsonNode coordinates;
 }
