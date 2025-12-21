@@ -1,5 +1,7 @@
 package org.example.domain;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.databind.JsonNode;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 
@@ -12,20 +14,9 @@ public record Country(
         @NotBlank
         String name,
         @NotNull
-        @Size(min = 2 , max = 2)
+        @Size(min = 2 , max = 3)
         String code,
         @NotNull
-        @Valid
-        List<List<List<@Valid Point>>> coordinates
+        JsonNode coordinates
 ) {
-    public record Point(
-            @DecimalMin("-180.0")
-            @DecimalMax("180.0")
-            double lon,
-
-            @DecimalMin("-90.0")
-            @DecimalMax("90.0")
-            double lat
-    ) {
-    }
 }

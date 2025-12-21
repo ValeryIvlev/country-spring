@@ -7,6 +7,9 @@ import org.example.mapper.CountryMapper;
 import org.example.repository.CountryRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 @Service
 public class CountryService {
 
@@ -39,5 +42,11 @@ public class CountryService {
         CountryEntity saved = countryRepository.save(entity);
 
         return mapper.toDomain(saved);
+    }
+
+    public List<Country> getAllCountries() {
+        List<CountryEntity> countries = countryRepository.findAll();
+
+        return countries.stream().map(mapper::toDomain).collect(Collectors.toList());
     }
 }
